@@ -5,6 +5,7 @@ import joi from 'joi'
 import {generateaccesstoken, generatetoken} from '../../common/middleware/auth/auth.js'
 import { sendEmail } from '../../common/utils/sendEmail.js'
 import { env } from '../../../config/env.service.js'
+import {OAuth2Client} from 'google-auth-library'
 
 export const signup=async(data)=>{
     let {name,email,password,uniqueaccname,phone}=data
@@ -56,3 +57,39 @@ export const getaccesstoken=async(authorization,host)=>{
     return accesstoken
 }
 
+export const signwithgoogle = async (req, res, next) => {
+  try {
+    const { idToken } = req.body
+    const client = new OAuth2Client()
+    const ticket = await client.verifyIdToken({
+      idToken,
+      audience: process.env.google_client_id
+    })
+    const payload = ticket.getPayload()
+    let userexist = await usermodel.findOne({ email: payload.email })
+
+    if (!userexist) {
+      userexist = await usermodel.create({
+        email: payload.email,
+        name: `${payload.given_name ?? ''} ${payload.family_name ?? ''}`.trim(),
+        isverified: true,
+      })
+    } else if (!userexist.isverified) {
+      userexist.isverified = true
+      if (!userexist.name) {
+        userexist.name = `${payload.given_name ?? ''} ${payload.family_name ?? ''}`.trim()
+      }
+      await userexist.save()
+    }
+
+    let { accesstoken, refreshtoken } = generatetoken(
+      { userid: userexist._id },
+      req.headers.host,
+      userexist.role
+    )
+
+    return res.status(200).json({ message: 'success', accesstoken, refreshtoken })
+  } catch (error) {
+    next(error)
+  }
+}

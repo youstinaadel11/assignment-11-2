@@ -12,6 +12,7 @@ const userrefreshtokensignature=process.env.userrefreshtoken
 const googleapppassword=process.env.google_app_password
 const googleaccountemail=process.env.google_account_email
 const serverurl=process.env.server_url
+const google_client_id=process.env.google_client_id
 export const env={
     port,
     mood,
@@ -22,7 +23,8 @@ export const env={
     userrefreshtokensignature,
     googleapppassword,
     googleaccountemail,
-    serverurl
+    serverurl,
+    google_client_id
 
 }
 

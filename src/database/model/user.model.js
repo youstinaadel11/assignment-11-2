@@ -5,7 +5,7 @@ import moongose, { model, Schema } from 'mongoose'
 const userschema= new Schema({
 name:{
     type:String,
-    required:true
+    required:false
 },
 email:{
      type:String,
@@ -16,7 +16,7 @@ type:String
 },
 password:{
      type:String,
-    required:true
+    required:false
 },
 coverimages:{
     type:String
@@ -26,7 +26,7 @@ profilepicture:{
 },
 uniqueaccname:{
      type:String,
-    required:true,
+    required:false,
     unique:true
 },
 role:{

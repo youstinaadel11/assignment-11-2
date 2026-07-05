@@ -7,6 +7,7 @@ import authRouter from './module/auth/auth.controller.js'
 import userrouter from './module/user/user.controller.js'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import cors from 'cors'
 
 
 export const bootstrap=async()=>{
@@ -26,6 +27,8 @@ console.log(__dirname);
 const app=express()
 
 app.use('/uploads',express.static(path.join(__dirname,'../uploads')))
+
+app.use(cors())
 
 app.use(express.json())
 app.use('/user',userrouter)

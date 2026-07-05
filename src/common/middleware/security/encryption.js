@@ -8,7 +8,11 @@ export const hashdata=async(data)=>{
     return encrypteddata  
 }
 
+export const hashData = hashdata
+
 export const verifydata=async(plaintext,cyphertext)=>{
     let isvalid=await bcrypt.compare(plaintext,cyphertext)
     return isvalid
 }
+
+export const verifyData = verifydata
